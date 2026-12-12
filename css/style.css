@@ -624,6 +624,7 @@ body[data-screen="quiz"] .hud-bar {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .hud-value {
@@ -632,6 +633,7 @@ body[data-screen="quiz"] .hud-bar {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent-cyan);
+  white-space: nowrap;
 }
 
 .hud-value.danger {
@@ -823,10 +825,11 @@ body[data-screen="quiz"] .hud-bar {
 
 .diff-name {
   font-family: var(--font-display);
-  font-size: clamp(0.92rem, 1.9vmin, 1.15rem);
+  font-size: clamp(0.86rem, 1.9vmin, 1.15rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Primary Chamfered 3D Arcade Play Button */
@@ -1015,6 +1018,7 @@ body[data-screen="quiz"] .hud-bar {
   font-size: clamp(0.84rem, 1.65vmin, 1rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   border: none;
   transition: transform 0.12s ease, filter 0.12s ease, opacity 0.2s ease;
@@ -1165,7 +1169,96 @@ body[data-screen="quiz"] .hud-bar {
   .quiz-options { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 640px) {
+  .brand-text { display: none; }
+
+  .hud-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .hud-group {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .hud-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 5px 6px;
+  }
+
+  .hud-label { font-size: 0.62rem; }
+  .hud-value { font-size: 0.94rem; }
+
+  .hud-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .segmented {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seg-btn {
+    padding: 6px 4px;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  .action-chip {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .quiz-progress-track {
+    flex: 1 1 100%;
+    max-width: none;
+    height: 8px;
+  }
+
+  .quiz-card-panel {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .quiz-question {
+    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  }
+
+  .quiz-options {
+    gap: 8px;
+  }
+
+  .quiz-opt-btn {
+    padding: 9px 12px;
+    font-size: clamp(0.8rem, 3.2vw, 0.96rem);
+  }
+
+  .quiz-nav {
+    gap: 8px;
+  }
+
+  .quiz-nav .btn-primary,
+  .quiz-nav .btn-secondary {
+    flex: 1 1 0;
+    padding: 10px 8px;
+    font-size: clamp(0.72rem, 3vw, 0.86rem);
+    text-align: center;
+  }
+}
+
 @media (max-width: 520px) {
   .hide-xs { display: none; }
-  .brand-subtitle { display: none; }
 }
