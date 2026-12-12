@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const storedTheme = localStorage.getItem("color-scheme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = storedTheme;
+      }
+    } catch {}
+  </script>
+  <title>AquaQuest — Interactive Maritime Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-screen="home">
+  <!-- Minimal Gamified Maritime Background -->
+  <div class="bg-effects" aria-hidden="true">
+
+    <!-- Puzzle Piece (Top Left) -->
+    <svg class="bg-float-svg svg-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>
+    </svg>
+
+    <!-- Compass / Quest Star (Top Right) -->
+    <svg class="bg-float-svg svg-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.5"/>
+      <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+    </svg>
+
+    <!-- Trophy (Bottom Left) -->
+    <svg class="bg-float-svg svg-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </svg>
+
+    <!-- Ship Helm / Wheel (Bottom Right) -->
+    <svg class="bg-float-svg svg-helm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="7"/>
+      <circle cx="12" cy="12" r="2"/>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/>
+    </svg>
+
+    <!-- Achievement Spark / Star (Mid Left) -->
+    <svg class="bg-float-svg svg-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+
+    <!-- Anchor (Mid Right) -->
+    <svg class="bg-float-svg svg-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="5" r="2.5"/>
+      <line x1="12" y1="7.5" x2="12" y2="21"/>
+      <path d="M5 13H2a10 10 0 0 0 20 0h-3"/>
+    </svg>
+
+    <!-- Gem / Reward Diamond (Top Center-Left) -->
+    <svg class="bg-float-svg svg-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12l4 6-10 13L2 9Z"/>
+      <path d="M11 3 8 9l4 13 4-13-3-6"/>
+      <path d="M2 9h20"/>
+    </svg>
+  </div>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Persistent Bar -->
+    <header class="topbar">
+      <div class="brand" id="brand-home-trigger" role="button" tabindex="0" aria-label="Go to Home">
+        <div class="brand-icon">⚓</div>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title">AQUAQUEST</span>
+          <span class="brand-subtitle" id="brand-subtitle">INTERACTIVE MARITIME ZONE</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn hidden" id="btn-home" title="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Switch Theme" aria-label="Switch Theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-fullscreen" title="Fullscreen" aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport Stage -->
+    <main class="stage">
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section class="screen active" id="screen-home">
+        <div class="home-hero">
+          <span class="pill-badge">MARITIME ARCADE ZONE</span>
+          <h1 class="hero-heading">Pick Your <span>Challenge</span></h1>
+          <p class="hero-desc">Beat the clock in Jigsaw Puzzle or test your sea smarts in Maritime Quiz.</p>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card puzzle-card" id="launch-puzzle">
+            <div class="mode-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            </div>
+            <div class="mode-info">
+              <h2>Jigsaw Puzzle</h2>
+              <p>Snap interlocking pieces together before time runs out.</p>
+              <span class="mode-cta">PLAY PUZZLE ▶</span>
+            </div>
+          </button>
+
+          <button class="mode-card quiz-card" id="launch-quiz">
+            <div class="mode-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="mode-info">
+              <h2>Maritime Quiz</h2>
+              <p>Race the timer across Easy, Medium &amp; Hard trivia rounds.</p>
+              <span class="mode-cta">PLAY QUIZ ▶</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== PUZZLE SCREEN ==================== -->
+      <section class="screen" id="screen-puzzle">
+        <div class="hud-bar">
+          <div class="hud-group">
+            <div class="hud-chip">
+              <span class="hud-label">TIME LEFT</span>
+              <span class="hud-value" id="puzzle-timer">02:00</span>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-label">PLACED</span>
+              <span class="hud-value" id="puzzle-progress">0 / 9</span>
+            </div>
+            <div class="hud-chip hide-xs">
+              <span class="hud-label">MOVES</span>
+              <span class="hud-value" id="puzzle-moves">0</span>
+            </div>
+          </div>
+
+          <div class="hud-controls">
+            <div class="segmented" role="group" aria-label="Difficulty">
+              <button class="seg-btn active" data-difficulty="easy">Easy</button>
+              <button class="seg-btn" data-difficulty="medium">Medium</button>
+              <button class="seg-btn" data-difficulty="hard">Hard</button>
+            </div>
+            <button class="action-chip" id="btn-puzzle-hint" title="Toggle Ghost Hint">Hint: ON</button>
+            <button class="action-chip primary" id="btn-puzzle-play">Shuffle &amp; Play</button>
+          </div>
+        </div>
+
+        <div class="puzzle-stage" id="puzzle-stage">
+          <canvas id="puzzle-canvas"></canvas>
+
+          <!-- Pre-start difficulty & play overlay -->
+          <div class="puzzle-overlay" id="puzzle-start-overlay">
+            <div class="start-panel">
+              <span class="start-label">CHOOSE DIFFICULTY</span>
+              <div class="difficulty-grid" role="group" aria-label="Choose Puzzle Difficulty">
+                <button class="diff-card active" data-puzzle-diff="easy">
+                  <span class="diff-name">Easy</span>
+                </button>
+                <button class="diff-card" data-puzzle-diff="medium">
+                  <span class="diff-name">Medium</span>
+                </button>
+                <button class="diff-card" data-puzzle-diff="hard">
+                  <span class="diff-name">Hard</span>
+                </button>
+              </div>
+              <button class="big-play-btn" id="btn-big-play">
+                <span class="play-triangle">▶</span>
+                <span>PLAY PUZZLE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Win / Timeout Modal -->
+          <div class="modal-backdrop hidden" id="puzzle-win-modal">
+            <div class="modal-card">
+              <div class="modal-badge" id="puzzle-modal-badge">PUZZLE COMPLETED</div>
+              <h2 id="puzzle-modal-title">Brilliant Work!</h2>
+              <div class="stats-row">
+                <div class="stat-box">
+                  <span class="stat-num" id="win-puzzle-time">00:00</span>
+                  <span class="stat-lbl" id="win-puzzle-time-label">Time Used</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-num" id="win-puzzle-moves">0</span>
+                  <span class="stat-lbl">Moves</span>
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button class="btn-primary" id="btn-puzzle-replay">Play Again</button>
+                <button class="btn-secondary" id="btn-puzzle-to-quiz">Try Quiz →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QUIZ SCREEN ==================== -->
+      <section class="screen" id="screen-quiz">
+        <div class="hud-bar">
+          <div class="hud-group">
+            <div class="hud-chip">
+              <span class="hud-label">TIME LEFT</span>
+              <span class="hud-value" id="quiz-timer">01:30</span>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-label">QUESTION</span>
+              <span class="hud-value" id="quiz-counter">1 / 5</span>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-label">SCORE</span>
+              <span class="hud-value" id="quiz-score">0</span>
+            </div>
+            <div class="hud-chip hide-xs">
+              <span class="hud-label">MODE</span>
+              <span class="hud-value" id="quiz-mode-label">Easy</span>
+            </div>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <!-- Pre-start difficulty & play overlay -->
+          <div class="quiz-overlay" id="quiz-start-overlay">
+            <div class="start-panel">
+              <span class="start-label">CHOOSE DIFFICULTY</span>
+              <div class="difficulty-grid" role="group" aria-label="Choose Quiz Difficulty">
+                <button class="diff-card active" data-quiz-diff="easy">
+                  <span class="diff-name">Easy</span>
+                </button>
+                <button class="diff-card" data-quiz-diff="medium">
+                  <span class="diff-name">Medium</span>
+                </button>
+                <button class="diff-card" data-quiz-diff="hard">
+                  <span class="diff-name">Hard</span>
+                </button>
+              </div>
+              <button class="big-play-btn" id="btn-quiz-start">
+                <span class="play-triangle">▶</span>
+                <span>START QUIZ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-card-panel">
+            <h2 class="quiz-question" id="quiz-question-text">Loading question...</h2>
+
+            <div class="quiz-options" id="quiz-options-grid">
+              <!-- Injected dynamically -->
+            </div>
+
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+              <span class="feedback-text" id="quiz-feedback-text">Select the best answer to continue.</span>
+            </div>
+
+            <div class="quiz-nav">
+              <button class="btn-secondary" id="btn-quiz-prev">← Previous</button>
+              <button class="btn-primary" id="btn-quiz-next">Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Quiz Result Modal -->
+          <div class="modal-backdrop hidden" id="quiz-result-modal">
+            <div class="modal-card">
+              <div class="modal-badge" id="quiz-result-badge">QUIZ COMPLETE</div>
+              <h2 id="quiz-result-title">You Win!</h2>
+              <div class="score-ring">
+                <span id="quiz-final-score">5 / 5</span>
+              </div>
+              <p class="result-subtitle" id="quiz-result-subtitle">Outstanding maritime knowledge!</p>
+              <div class="modal-actions">
+                <button class="btn-primary" id="btn-quiz-replay">Play Again</button>
+                <button class="btn-secondary" id="btn-quiz-to-puzzle">Try Puzzle →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
